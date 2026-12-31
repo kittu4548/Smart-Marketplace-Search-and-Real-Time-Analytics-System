@@ -1,4 +1,4 @@
-# NexaMarket — Smart Marketplace Search & Analytics
+# Smart Marketplace Search and Real Time Analytics System
 
 > **Project status:** Academic local prototype  
 > **Documentation refreshed:** December 31, 2026
