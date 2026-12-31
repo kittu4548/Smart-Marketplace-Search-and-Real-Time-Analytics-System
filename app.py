@@ -14,7 +14,7 @@ import streamlit as st
 DB_PATH = Path(__file__).parent / "marketplace.db"
 
 st.set_page_config(
-    page_title="NexaMarket | Smart Marketplace",
+    page_title="Smart Marketplace Search and Real Time Analytics System",
     page_icon="🛍️",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -192,7 +192,7 @@ def title_similarity(a,b):
 
 # --------------------------- Sidebar ---------------------------
 with st.sidebar:
-    st.markdown("## 🛍️ NexaMarket")
+    st.markdown("## 🛍️ Smart Marketplace Search and Real Time Analytics System")
     st.markdown("<p style='font-size:11px;letter-spacing:1.5px;text-transform:uppercase'>Smart commerce intelligence</p>",unsafe_allow_html=True)
     st.divider()
     page=st.radio("WORKSPACE",[
@@ -467,4 +467,4 @@ elif page=="Algorithm Lab":
     trace=trace.sort_values("keyword_score",ascending=False).head(10)
     st.dataframe(trace[["product_id","title","keyword_score","price","stock"]],use_container_width=True,hide_index=True)
 
-st.markdown("<hr><div class='small-muted' style='text-align:center'>NexaMarket · Smart Marketplace Search & Real-Time Analytics · Academic local prototype</div>",unsafe_allow_html=True)
+st.markdown("<hr><div class='small-muted' style='text-align:center'>Smart Marketplace Search and Real Time Analytics System · Academic local prototype</div>",unsafe_allow_html=True)
