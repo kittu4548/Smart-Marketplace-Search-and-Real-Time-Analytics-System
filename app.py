@@ -1,4 +1,5 @@
 import sqlite3
+import html
 import time
 import random
 import re
@@ -254,7 +255,7 @@ if page=="Overview":
         kind=r["category"].split("/")[-1]
         with col:
             st.markdown(f"""<div class='product-card'><div class='product-icon'>{icons.get(kind,'📦')}</div>
-            <div class='product-title'>{r['title']}</div><div class='product-desc'>{r['description'][:74]}...</div>
+            <div class='product-title'>{html.escape(str(r['title']))}</div><div class='product-desc'>{html.escape(str(r['description'])[:74])}...</div>
             <div class='product-price'>₹{r['price']:,.0f}</div><div style='margin-top:9px'><span class='pill'>{int(r['stock'])} in stock</span></div></div>""",unsafe_allow_html=True)
 
 # --------------------------- Search ---------------------------
@@ -282,7 +283,7 @@ elif page=="Smart Search":
                         st.markdown(f"""<div class='product-card' style='margin-bottom:14px'>
                         <div class='product-icon'>{icons.get(kind,'📦')}</div>
                         <div class='product-title'>{r['title']}</div>
-                        <div class='product-desc'>{r['description'][:105]}...</div>
+                        <div class='product-desc'>{html.escape(str(r['description'])[:105])}...</div>
                         <div class='product-price'>₹{r['price']:,.0f}</div>
                         <div style='margin-top:9px'><span class='pill'>{int(r['stock'])} units available</span></div>
                         <div class='small-muted' style='margin-top:8px'>Relevance score: {r['score']:.2f} · ID #{int(r['product_id'])}</div>
